@@ -197,6 +197,23 @@ dialog::backdrop { background: #0e202680 }
 .dialog-body { padding: 1.55rem }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--band); padding: 1.12rem; font-size: .9rem; border-radius: 8px; margin: 1.25rem 0 }
 .feedback { display: inline-block; margin-top: .35rem; color: var(--accent) }
+.talks { display: grid; gap: 1.35rem }
+.talk {
+  display: grid;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 1.5rem;
+}
+.talk.has-image { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) }
+.talk img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; display: block }
+.talk-body { display: flex; flex-direction: column; padding: 1.37rem 1.38rem 1.22rem }
+.talk-body .venue { margin: .55rem 0 .2rem }
+.talk-details { font-size: .9rem; color: var(--muted); line-height: 1.5 }
+.talk-body > p { margin: 1rem 0 1.25rem; letter-spacing: -.009em; max-width: 85ch }
+@media (max-width: 720px) { .talk.has-image { grid-template-columns: 1fr } }
 .project {
   scroll-margin-top: 16px;
   display: grid;

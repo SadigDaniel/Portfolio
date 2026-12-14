@@ -72,16 +72,6 @@ export const publications: Publication[] = [
 }`,
   },
   {
-    id: 'core-crown',
-    title: 'CoRe-CROWN: Conic-Regularized Certified Robust Training',
-    category: 'Submissions',
-    venue: 'AAAI 2027 submission',
-    byline: 'Daniel Sadig and collaborators',
-    description: 'We combine the Dual-CROWN training objective with a sparse conic regularizer so that training accounts for interactions between unstable neurons.',
-    artwork: 'surface',
-    links: [{ label: 'Project details', href: '#project-core-crown' }],
-  },
-  {
     id: 'ensemble',
     title: 'Certified Robustness Guarantee for Ensemble Networks',
     category: 'Published',
@@ -110,6 +100,36 @@ export const publications: Publication[] = [
     description: 'In this poster, I explored how to combine empirical testing of adversarial defenses with mathematical guarantees about model predictions.',
     artwork: 'hybrid',
     links: [{ label: 'Workshop post', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7220118574781095939/' }],
+  },
+]
+
+export interface Talk {
+  id: string
+  title: string
+  venue: string
+  details: string
+  text: string
+  link?: { label: string; href: string }
+  // Optional photo, e.g. './images/talk-cear.jpg'. Add the file to public/images first.
+  image?: { src: string; alt: string }
+}
+
+export const talks: Talk[] = [
+  {
+    id: 'cear-talk',
+    title: 'CEAR: Certified Ensemble Adversarial Robustness in DNNs',
+    venue: 'Canadian Conference on Artificial Intelligence (AI/CRV 2026), Simon Fraser University',
+    details: 'Paper presentation · May 2026 · Burnaby, British Columbia, Canada',
+    text: 'I helped present CEAR, a defense that combines the votes of several neural networks trained with different noise levels. For images it can certify, the method guarantees that small changes to the image will not change the predicted class.',
+    link: { label: 'Paper', href: 'https://proceedings.mlr.press/v318/sadig26a.html' },
+  },
+  {
+    id: 'vector-talk',
+    title: 'Robustness Guarantee for Hybrid Empirical and Certified Methods',
+    venue: 'Vector Institute Workshop',
+    details: 'Poster presentation · 2024',
+    text: 'I presented a poster on combining empirical testing of adversarial defenses with mathematical guarantees about model predictions, and what each approach can and cannot tell us about a model’s robustness.',
+    link: { label: 'Workshop post', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7220118574781095939/' },
   },
 ]
 

@@ -8,15 +8,16 @@ import {
 } from 'react-icons/fi'
 import { LuBrainCircuit, LuMessagesSquare, LuPlane, LuScanText, LuShieldCheck } from 'react-icons/lu'
 import { Artwork, Mesh } from './Artwork'
-import { employers, filters, profile, projects, publications } from './data'
+import { employers, filters, profile, projects, publications, talks } from './data'
 import type { Filter, Publication } from './data'
 import './style.css'
 
 const experiencePage = location.pathname.endsWith('/experience.html')
-const sections = ['about', 'publications', 'projects']
+const sections = ['about', 'publications', 'talks', 'projects']
 const nav = [
   ['about', 'About'],
   ['publications', 'Publications'],
+  ['talks', 'Talks'],
   ['projects', 'Selected Projects'],
   ['experience', 'Previous Experience'],
 ]
@@ -171,7 +172,29 @@ function Publications() {
   </section>
 }
 
-const projectIcons = [LuPlane, LuBrainCircuit, LuShieldCheck, LuMessagesSquare, LuScanText]
+function Talks() {
+  return <section id="talks" className="section" aria-labelledby="talks-title">
+    <div className="wrap">
+      <div className="section-heading"><h2 id="talks-title">Talks</h2><div className="rule"/></div>
+      <div className="talks">
+        {talks.map(talk => <article key={talk.id} id={talk.id} className={'talk' + (talk.image ? ' has-image' : '')}>
+          {talk.image && <img src={talk.image.src} alt={talk.image.alt} loading="lazy" />}
+          <div className="talk-body">
+            <h3>{talk.title}</h3>
+            <div className="venue">{talk.venue}</div>
+            <div className="talk-details">{talk.details}</div>
+            <p>{talk.text}</p>
+            {talk.link && <div className="actions">
+              <a href={talk.link.href}>{talk.link.label === 'Workshop post' ? <FaLinkedin/> : <FiFileText/>}{talk.link.label}</a>
+            </div>}
+          </div>
+        </article>)}
+      </div>
+    </div>
+  </section>
+}
+
+const projectIcons =[LuPlane, LuBrainCircuit, LuShieldCheck, LuMessagesSquare, LuScanText]
 
 function Projects() {
   const [selected, setSelected] = useState(location.hash.slice(1))
@@ -242,7 +265,7 @@ function App() {
   return <>
     <a href="#main" className="skip">Skip to content</a>
     <Header/>
-    <main id="main">{experiencePage ? <Experience/> : <><About/><Publications/><Projects/></>}</main>
+    <main id="main">{experiencePage ? <Experience/> : <><About/><Publications/><Talks/><Projects/></>}</main>
     <footer>
       <div className="wrap row">
         <span>© {new Date().getFullYear()} Daniel Sadig</span>
