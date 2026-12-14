@@ -84,9 +84,9 @@ function About() {
         <div className="location"><FiMapPin aria-hidden="true"/>Toronto, Canada</div>
       </div>
       <div className="bio">
-        <p>I study how much an input can change before a neural network changes its prediction.
-          At the <a href={profile.lab}>Trustworthy AI Lab</a> at Toronto Metropolitan University, I develop methods for certified robustness and neural network verification.</p>
-        <p>I earned my MASc in Electrical and Computer Engineering from TMU, where I also taught Secure Machine Learning. Previously, I built software at Rogers and RBC.</p>
+        <p>I am a Research Assistant at the <a href={profile.lab}>Trustworthy AI Research Lab (TAILab)</a> at <a href="https://www.torontomu.ca/">Toronto Metropolitan University</a>.
+          My research focuses on making machine learning systems more trustworthy, with an emphasis on robust training and verification of vision models, Vision Transformers (ViT), Large Language Models (LLMs) and AI agents.</p>
+        <p>I received my MASc in Software Engineering from TMU in 2026, where I also helped teach Secure Machine Learning. Previously, I developed software at Rogers and RBC.</p>
         <div className="contacts">
           <a className="primary" href={profile.resume} target="_blank" rel="noreferrer"><FiFileText/>Résumé</a>
           <a href={'mailto:' + profile.email} title={profile.email}><FiMail/>Email</a>
