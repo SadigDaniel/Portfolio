@@ -75,9 +75,7 @@ function Education({ className }: { className: string }) {
   return <div className={className}>
     <h2>Education</h2>
     {education.map(item => <div key={item.degree} className="edu-item">
-      <div className="edu-degree">{item.degree}</div>
-      <div className="edu-school">{item.school}</div>
-      <div className="edu-years">{item.years}</div>
+      <div className="edu-degree">{item.degree}<span className="edu-school"> (TMU {item.end})</span></div>
       {item.notes.map(note => <div key={note} className="edu-note">{note}</div>)}
     </div>)}
   </div>
@@ -97,7 +95,7 @@ function About() {
         <Education className="education" />
       </div>
       <div className="bio">
-        <p>I am a Research Assistant at the <a href={profile.lab}>Trustworthy AI Research Lab (TAILab)</a> at <a href="https://www.torontomu.ca/">Toronto Metropolitan University</a>.
+        <p>I am a Research Assistant at the <a href={profile.lab}>Trustworthy AI Research Lab (TAILab)</a> at <a href="https://www.torontomu.ca/">Toronto Metropolitan University</a> (TMU).
           My research focuses on making machine learning systems more trustworthy, with an emphasis on robust training and verification of vision models, Vision Transformers (ViT), Large Language Models (LLMs) and AI agents.</p>
         <p>I received my MASc in Software Engineering from TMU in 2026, where I also helped teach Secure Machine Learning. Previously, I developed software at Rogers and RBC.</p>
         <div className="contacts">
