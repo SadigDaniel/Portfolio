@@ -1,0 +1,3 @@
+# Conda package specification. Node.js includes npm.
+# conda create -n portfolio -c conda-forge --file requirements.txt
+nodejs=24
