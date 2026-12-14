@@ -7,7 +7,22 @@ export const profile = {
   resume: './Daniel-Sadig-Resume.pdf',
 }
 
-const verifier = 'https://github.com/SadigDaniel/SOCP-Verifier'
+export const education = [
+  {
+    degree: 'MASc Software Engineering',
+    school: 'Toronto Metropolitan University',
+    years: '2023 – 2026',
+    notes: ['Governor General’s Gold Medal – Nominee', 'TMU Graduate Fellowship Award'],
+  },
+  {
+    degree: 'BEng Software Engineering',
+    school: 'Toronto Metropolitan University',
+    years: '2019 – 2023',
+    notes: ['Graduated with Distinction'],
+  },
+]
+
+const verifier ='https://github.com/SadigDaniel/SOCP-Verifier'
 
 export const filters = ['All', 'Published', 'Submissions', 'Posters'] as const
 export type Filter = (typeof filters)[number]

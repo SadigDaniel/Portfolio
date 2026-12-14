@@ -8,7 +8,7 @@ import {
 } from 'react-icons/fi'
 import { LuBrainCircuit, LuMessagesSquare, LuPlane, LuScanText, LuShieldCheck } from 'react-icons/lu'
 import { Artwork, Mesh } from './Artwork'
-import { employers, filters, profile, projects, publications, talks } from './data'
+import { education, employers, filters, profile, projects, publications, talks } from './data'
 import type { Filter, Publication } from './data'
 import './style.css'
 
@@ -71,6 +71,18 @@ function Header() {
   </header>
 }
 
+function Education({ className }: { className: string }) {
+  return <div className={className}>
+    <h2>Education</h2>
+    {education.map(item => <div key={item.degree} className="edu-item">
+      <div className="edu-degree">{item.degree}</div>
+      <div className="edu-school">{item.school}</div>
+      <div className="edu-years">{item.years}</div>
+      {item.notes.map(note => <div key={note} className="edu-note">{note}</div>)}
+    </div>)}
+  </div>
+}
+
 function About() {
   return <section id="about" className="intro" aria-labelledby="name">
     <div className="wrap intro-inner">
@@ -82,6 +94,7 @@ function About() {
         <Mesh/>
         <img src="./images/daniel-sadig.jpg" alt="Daniel Sadig" width="118" height="256" fetchPriority="high" />
         <div className="location"><FiMapPin aria-hidden="true"/>Toronto, Canada</div>
+        <Education className="education" />
       </div>
       <div className="bio">
         <p>I am a Research Assistant at the <a href={profile.lab}>Trustworthy AI Research Lab (TAILab)</a> at <a href="https://www.torontomu.ca/">Toronto Metropolitan University</a>.
@@ -95,6 +108,7 @@ function About() {
           <a href={profile.linkedin}><FaLinkedin className="linkedin"/>LinkedIn</a>
         </div>
       </div>
+      <Education className="education mobile" />
     </div>
   </section>
 }
