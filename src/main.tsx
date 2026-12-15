@@ -1,4 +1,5 @@
 import { StrictMode, useEffect, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { FaGithub, FaLinkedin } from 'react-icons/fa6'
 import { SiGooglescholar } from 'react-icons/si'
@@ -8,11 +9,14 @@ import {
 } from 'react-icons/fi'
 import { LuBrainCircuit, LuMessagesSquare, LuPlane, LuScanText, LuShieldCheck } from 'react-icons/lu'
 import { Artwork, Mesh } from './Artwork'
-import { education, employers, filters, profile, projects, publications, talks } from './data'
+import { attackRates, certifiedRadii, certifiedRates, education, headlineStats, employers, filters, profile, projects, publications, talks } from './data'
 import type { Filter, Publication } from './data'
 import './style.css'
 
 const experiencePage = location.pathname.endsWith('/experience.html')
+const cearPage = /\/papers\/cear\/?(index\.html)?$/.test(location.pathname)
+// Pages in subfolders reach shared files through this prefix.
+const base = cearPage ? '../../' : './'
 const sections = ['about', 'publications', 'talks', 'projects']
 const nav = [
   ['about', 'About'],
@@ -21,15 +25,15 @@ const nav = [
   ['projects', 'Selected Projects'],
   ['experience', 'Previous Experience'],
 ]
-const homeLink = (id: string) => (experiencePage ? './#' : '#') + id
+const homeLink = (id: string) => (experiencePage || cearPage ? base + '#' : '#') + id
 
 function Header() {
   const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark')
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState(experiencePage ? 'experience' : 'about')
+  const [active, setActive] = useState(experiencePage ? 'experience' : cearPage ? 'publications' : 'about')
   const menu = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    if (experiencePage) return
+    if (experiencePage || cearPage) return
     const sync = () => {
       const visible = sections.filter(id => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 140)
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3
@@ -58,7 +62,7 @@ function Header() {
       <a className="brand" href={homeLink('about')} onClick={() => setOpen(false)}>Daniel Sadig<span>.</span></a>
       <nav aria-label="Main" id="navigation" className={open ? 'expanded' : ''}>
         {nav.map(([id,label]) => <a key={id}
-          href={id === 'experience' ? './experience.html' : homeLink(id)}
+          href={id === 'experience' ? base + 'experience.html' : homeLink(id)}
           aria-current={id === active ? (experiencePage ? 'page' : 'location') : undefined}
           onClick={() => setOpen(false)}>{label}</a>)}
       </nav>
@@ -155,7 +159,7 @@ function Paper({ paper }: { paper: Publication }) {
         {paper.links.map(({label,href}) =>
           <a key={label} href={href}>
             {label === 'Code' ? <FaGithub/> : label === 'Workshop post' ? <FaLinkedin/> :
-              label === 'Project details' ? <FiLink/> : <FiFileText/>}{label}
+              label === 'Project details' || label === 'Project page' ? <FiLink/> : <FiFileText/>}{label}
           </a>)}
         {paper.bibtex && <button onClick={() => setCiting(true)} aria-haspopup="dialog"><FiCopy/>Cite</button>}
       </div>
@@ -268,6 +272,152 @@ function Experience() {
   </div>
 }
 
+const cearPaper = publications.find(paper => paper.id === 'cear')!
+const cearAuthors = [
+  { name: 'Daniel Sadig', href: homeLink('about') },
+  { name: 'Mohammadreza Maleki', href: 'https://mrezamaleki.github.io/' },
+  { name: 'Hamed Karimi', href: 'https://hamedmx.github.io/' },
+  { name: 'Reza Samavi', href: 'https://scholar.google.ca/citations?user=b-IpalkAAAAJ&hl=en' },
+]
+
+function BibBlock({ text }: { text: string }) {
+  const [feedback, setFeedback] = useState('')
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text)
+      setFeedback('Copied')
+    } catch {
+      setFeedback('Select the citation above and copy it manually.')
+    }
+  }
+  return <>
+    <pre>{text}</pre>
+    <button className="primary" onClick={copy}>{feedback === 'Copied' ? <FiCheck/> : <FiCopy/>}Copy BibTeX</button>
+    <span className="feedback" aria-live="polite">{feedback}</span>
+  </>
+}
+
+function Figure({ src, alt, children }: { src: string; alt: string; children: ReactNode }) {
+  return <figure className="figure">
+    <div className="figure-frame"><img src={base + 'images/' + src} alt={alt} loading="lazy" /></div>
+    <figcaption>{children}</figcaption>
+  </figure>
+}
+
+function CearPage() {
+  const best = (row: (typeof attackRates)[number]) => Math.min(...row.values)
+  return <div className="wrap">
+    <article className="article">
+      <a className="back" href={homeLink('publications')}>← All publications</a>
+      <div className="article-head">
+        <div className="venue">Canadian AI 2026</div>
+        <h1>CEAR: Certified Ensemble Adversarial Robustness in DNNs</h1>
+        <p className="lede">An ensemble defense that combines distillation, variable Gaussian augmentation and randomized smoothing, so that predictions carry an L2 robustness certificate.</p>
+        <p className="authors">{cearAuthors.map(({ name, href }, index) => <span key={name}>
+          <a href={href}>{name === 'Daniel Sadig' ? <strong>{name}</strong> : name}</a>{index < cearAuthors.length - 1 ? ', ' : ''}</span>)}</p>
+        <div className="actions page-actions">
+          {cearPaper.links.filter(link => link.label !== 'Project page').map(({ label, href }) =>
+            <a key={label} href={href}>{label === 'Code' ? <FaGithub/> : <FiFileText/>}{label}</a>)}
+          <a href="https://arxiv.org/abs/2606.01437"><FiFileText/>arXiv</a>
+          <a href="#citation"><FiCopy/>Cite</a>
+        </div>
+        <nav className="anchors" aria-label="On this page">
+          <a href="#overview">Overview</a><a href="#method">Method</a><a href="#guarantee">Guarantee</a>
+          <a href="#results">Results</a><a href="#citation">Citation</a>
+        </nav>
+      </div>
+
+      <section id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title">Overview</h2>
+        <p>A small, deliberate change to an input can change a neural network’s prediction. Empirical defenses improve robustness during training, but they carry no guarantee and can fail against adaptive attacks. Certified defenses such as randomized smoothing do provide a guarantee, but for a single network the certified accuracy falls quickly as the perturbation radius grows.</p>
+        <p>CEAR combines the two. It trains an ensemble of diverse networks with empirical defenses and applies randomized smoothing to the ensemble. The objective is to certify predictions at larger radii than a single smoothed network or an existing smoothed ensemble, while making gradient-based attacks harder to mount.</p>
+      </section>
+
+      <section id="method" aria-labelledby="method-title">
+        <h2 id="method-title">How CEAR works</h2>
+        <h3>Training</h3>
+        <Figure src="cear-training.svg" alt="Training diagram. A clean input goes to a teacher network that produces soft labels. The clean input also passes through Gaussian augmentation to give a perturbed input, which trains the student network to match the soft labels.">
+          <strong>Training.</strong> A teacher trained on clean inputs produces soft labels. Each student learns to match them from Gaussian-augmented inputs.
+        </Figure>
+        <ul>
+          <li>A teacher network is trained on clean inputs. Its outputs are softened with a temperature to give soft labels.</li>
+          <li>Each student network trains on Gaussian-augmented inputs to match the teacher’s soft labels.</li>
+          <li>Variable Gaussian augmentation gives each student its own noise level, drawn around a base level. This diversifies the ensemble.</li>
+        </ul>
+        <h3>Inference</h3>
+        <Figure src="cear-inference.svg" alt="Inference diagram. A clean input receives added noise for gradient obfuscation, then passes to an ensemble of student networks 1 through M. An ensemble voting mechanism combines their outputs into the ensemble output.">
+          <strong>Inference.</strong> Noise is added to the input, the ensemble’s students each predict, and a voting mechanism combines their outputs.
+        </Figure>
+        <ul>
+          <li>Gaussian noise is added to the input, which obfuscates gradients and makes gradient-based attacks harder.</li>
+          <li>Each student in the ensemble produces class probabilities.</li>
+          <li>A voting mechanism combines them, either as the geometric median of the probability vectors or as a robust weighted vote that weights each student by its certified accuracy on held-out data.</li>
+          <li>Randomized smoothing is applied to the ensemble as a whole.</li>
+        </ul>
+      </section>
+
+      <section id="guarantee" aria-labelledby="guarantee-title">
+        <h2 id="guarantee-title">What CEAR proves</h2>
+        <p>CEAR extends randomized smoothing from a single classifier to an ensemble. The smoothed ensemble predicts the class that the ensemble returns most often when the input is perturbed with Gaussian noise. If that class is returned with sufficiently high probability, the prediction is certified: it does not change for any L2 perturbation up to a radius computed from those probabilities. When the margin is too small, the method abstains.</p>
+        <p>The certificate follows the randomized smoothing analysis of Cohen et al. (2019), with the ensemble as the base classifier. The probabilities are estimated by sampling, so the guarantee holds with high probability at a chosen confidence level. A larger margin between the top class and the runner-up gives a larger certified radius.</p>
+      </section>
+
+      <section id="results" aria-labelledby="results-title">
+        <h2 id="results-title">Certified accuracy</h2>
+        <p>Certified accuracy is the fraction of test inputs that are classified correctly and certified at a given L2 radius. Across MNIST, CIFAR-10 and TinyImageNet, CEAR with robust weighted voting retains more certified accuracy at larger radii than a single smoothed network (RandSmooth) and a smoothed ensemble baseline (SWEEN).</p>
+        <div className="stats">
+          {headlineStats.map(stat => <div key={stat.setting} className="stat">
+            <div className="stat-value">{stat.value}</div>
+            <div className="stat-setting">{stat.setting}</div>
+            <div className="stat-compare">{stat.compare}</div>
+          </div>)}
+        </div>
+        <div className="table-scroll">
+          <table>
+            <caption>Certified accuracy in percent on CIFAR-10 with σ = 1.0, by L2 radius R. Higher is better; the highest value in each column is in bold.</caption>
+            <thead><tr><th scope="col">Method</th>{certifiedRadii.map(radius => <th key={radius} scope="col">R = {radius}</th>)}</tr></thead>
+            <tbody>{certifiedRates.map(row => <tr key={row.method}>
+              <th scope="row">{row.method}</th>
+              {row.values.map((value, index) => {
+                const top = Math.max(...certifiedRates.map(other => other.values[index]))
+                return <td key={index}>{value === top ? <strong>{value}</strong> : value}</td>
+              })}
+            </tr>)}</tbody>
+          </table>
+        </div>
+        <p className="note">CEAR⁻ is the variant without variable Gaussian augmentation. GM is the geometric median vote and RW the robust weighted vote. Values are from Table 1 of the paper, which also covers σ = 0.25 and 0.5. The paper’s ablation removes variable Gaussian augmentation only; the effects of the distillation temperature and of the ensemble size are not isolated.</p>
+
+        <h3>What contributes</h3>
+        <ul className="contributors">
+          <li><strong>Ensemble.</strong> Every ensemble method in the table retains more certified accuracy than the single smoothed network at every radius, and the gap widens as the radius grows.</li>
+          <li><strong>Temperature distillation.</strong> Each student learns from the soft labels of a teacher whose outputs are softened with a temperature, which is intended to smooth the students’ decision boundaries.</li>
+          <li><strong>Variable Gaussian augmentation.</strong> Giving each student its own training noise level diversifies the ensemble. With robust weighted voting, it raises certified accuracy from 15% to 20% at R = 1.0 and from 4% to 8% at R = 2.0.</li>
+          <li><strong>Robust weighted voting.</strong> Weighting each student by its certified accuracy on held-out data helps most at larger radii. With variable Gaussian augmentation, it reaches 15% at R = 1.5, against 12% for the geometric median.</li>
+        </ul>
+
+        <h2 id="attack-title" className="sub-h2">Attacker success rate</h2>
+        <p>Under white-box attacks from AutoAttack (APGD-CE, APGD-DLR and FAB), CEAR also lowers the attacker’s success rate. On CIFAR-10 with an ℓ∞ budget of 0.03, the rate falls from 96.56% for RandSmooth and 60.10% for SWEEN to 46.00% for CEAR with robust weighted voting.</p>
+        <div className="table-scroll">
+          <table>
+            <caption>Attacker success rate in percent. Lower is better; the lowest value in each row is in bold.</caption>
+            <thead><tr><th scope="col">Dataset and budget</th><th scope="col">RandSmooth</th><th scope="col">SWEEN</th><th scope="col">CEAR⁻ (GM)</th><th scope="col">CEAR (RW)</th></tr></thead>
+            <tbody>{attackRates.map(row => <tr key={row.setting}>
+              <th scope="row">{row.setting}</th>
+              {row.values.map((value, index) => <td key={index}>{value === best(row) ? <strong>{value.toFixed(2)}</strong> : value.toFixed(2)}</td>)}
+            </tr>)}</tbody>
+          </table>
+        </div>
+        <p className="note">Values are from Table 3 of the paper. RandSmooth is a single network.</p>
+      </section>
+
+      <section id="citation" aria-labelledby="citation-title">
+        <h2 id="citation-title">Citation</h2>
+        <BibBlock text={cearPaper.bibtex!} />
+      </section>
+    </article>
+  </div>
+}
+
 function App() {
   useEffect(() => {
     // Vite serves both pages as static HTML. Restore deep links once React has mounted.
@@ -277,7 +427,7 @@ function App() {
   return <>
     <a href="#main" className="skip">Skip to content</a>
     <Header/>
-    <main id="main">{experiencePage ? <Experience/> : <><About/><Publications/><Talks/><Projects/></>}</main>
+    <main id="main">{experiencePage ? <Experience/> : cearPage ? <CearPage/> : <><About/><Publications/><Talks/><Projects/></>}</main>
     <footer>
       <div className="wrap row">
         <span>© {new Date().getFullYear()} Daniel Sadig</span>

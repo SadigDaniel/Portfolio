@@ -49,6 +49,7 @@ export const publications: Publication[] = [
     links: [
       { label: 'Paper', href: 'https://proceedings.mlr.press/v318/sadig26a.html' },
       { label: 'Code', href: 'https://github.com/tailabTMU/CEAR' },
+      { label: 'Project page', href: './papers/cear/' },
     ],
     bibtex: `@inproceedings{sadig2026cear,
   title = {{CEAR}: Certified Ensemble Adversarial Robustness in {DNNs}},
@@ -144,6 +145,34 @@ export const talks: Talk[] = [
     text: 'I presented a poster on combining empirical testing of adversarial defenses with mathematical guarantees about model predictions, and what each approach can and cannot tell us about a model’s robustness.',
     link: { label: 'Workshop post', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7220118574781095939/' },
   },
+]
+
+// Certified accuracy (%) on CIFAR-10 with sigma_v = 1.0, from Table 1 of the CEAR paper,
+// at L2 radii 0.0, 0.5, 1.0, 1.5 and 2.0. Higher is better.
+export const certifiedRadii = ['0.0', '0.5', '1.0', '1.5', '2.0']
+export const certifiedRates = [
+  { method: 'RandSmooth', values: [42, 23, 11, 6, 1] },
+  { method: 'SWEEN', values: [43, 26, 16, 9, 4] },
+  { method: 'CEAR⁻ (GM)', values: [47, 27, 16, 11, 5] },
+  { method: 'CEAR⁻ (RW)', values: [47, 26, 15, 8, 4] },
+  { method: 'CEAR (GM)', values: [46, 29, 18, 12, 8] },
+  { method: 'CEAR (RW)', values: [47, 30, 20, 15, 8] },
+]
+
+// Headline certified accuracy of CEAR (RW) against the two baselines (Tables 1 and 2).
+export const headlineStats = [
+  { value: '20%', setting: 'CIFAR-10, σ = 1.0, R = 1.0', compare: 'RandSmooth 11%, SWEEN 16%' },
+  { value: '58%', setting: 'MNIST, σ = 0.5, R = 1.5', compare: 'RandSmooth 39%, SWEEN 50%' },
+  { value: '26%', setting: 'TinyImageNet, σ = 0.125, R = 0.3', compare: 'RandSmooth 13%, SWEEN 18%' },
+]
+
+// Attacker success rate (%) from Table 3 of the CEAR paper, in the order
+// RandSmooth, SWEEN, CEAR⁻ (GM), CEAR (RW). Lower is better.
+export const attackRates = [
+  { setting: 'MNIST, ℓ2 ε = 1.00', values: [12.20, 11.18, 9.07, 10.60] },
+  { setting: 'MNIST, ℓ∞ ε = 0.20', values: [99.82, 56.28, 50.13, 44.60] },
+  { setting: 'CIFAR-10, ℓ2 ε = 0.35', values: [33.18, 45.29, 19.9, 16.79] },
+  { setting: 'CIFAR-10, ℓ∞ ε = 0.03', values: [96.56, 60.10, 48.31, 46.00] },
 ]
 
 export const projects = [

@@ -7,7 +7,7 @@ export default defineConfig({
   base: './',
   build: {
     rolldownOptions: {
-      input: ['index.html', 'experience.html'],
+      input: ['index.html', 'experience.html', 'papers/cear/index.html'],
     },
   },
 })
